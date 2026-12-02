@@ -1,84 +1,60 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Notebook entry — Priyanshu Kumar</title>
+<meta charset="utf-8">
+<title>note · notebook · Priyanshu Kumar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A note from Priyanshu's notebook.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="krvats">
+<meta property="og:image" content="https://krvats.github.io/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0e26">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Karla:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
-<style>
-  /* minimal centered treatment, deliberately simpler than the rest of the site */
-  .entry-wrap{
-    max-width: 480px;
-    margin: 0 auto;
-    padding: 110px 24px 90px;
-    text-align: center;
-    position: relative;
-    z-index: 1;
-  }
-  .entry-wrap .avatar{ margin: 0 auto 28px; width: 56px; height: 56px; font-size: 19px; }
-  .entry-wrap .date{ display:block; font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--accent); margin-bottom: 10px; }
-  .entry-wrap .tag{ display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--accent); border:1px solid var(--accent-dim); border-radius:20px; padding:2px 10px; margin-bottom:16px; }
-  .entry-wrap h1{
-    font-style: italic;
-    font-size: 32px;
-    margin-bottom: 24px;
-  }
-  .entry-wrap p{ color: var(--text); font-size: 16px; text-align: left; }
-  .entry-wrap .back{
-    display:inline-block; margin-top: 40px; font-size: 14px; color: var(--muted);
-    text-decoration:none; border-bottom:1px solid transparent;
-  }
-  .entry-wrap .back:hover{ color: var(--accent); border-bottom-color: var(--accent-dim); }
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=VT323&display=swap">
+<link rel="stylesheet" href="assets/os.css">
+<link rel="stylesheet" href="assets/notebook.css">
+<script>document.documentElement.className = "js";</script>
 </head>
-<body>
-  <div class="glow" id="glow"></div>
-  <div class="entry-wrap" id="content">
-    <p class="muted mono" style="font-size:13px;">loading…</p>
+<body class="nb" data-page="entry">
+
+<div id="wall" aria-hidden="true"><canvas id="w-sky"></canvas></div>
+
+<header id="bar">
+  <a class="brand" href="index.html" style="text-decoration:none">krvats</a>
+  <span id="ftitle">notebook</span>
+  <div class="bar-r"><span id="clock">--:--</span></div>
+</header>
+
+<main class="nbmain">
+  <section class="win nbwin pop focus" aria-labelledby="nb-h">
+    <div class="tb">
+      <img class="tic" data-ico="book" width="16" height="16" alt="">
+      <span class="ttl">note</span>
+      <a class="wb x" href="notebook.html" aria-label="Back to the notebook" title="Back to the notebook">×</a>
+    </div>
+    <div class="wbody">
+      <h2 class="sr" id="nb-h">A note from the notebook</h2>
+      <div id="nb-content" aria-live="polite">
+        <noscript><p class="nerr">The notebook is read from notebook.json by a little script, so it needs JavaScript. <a href="index.html">Back to the desktop</a>.</p></noscript>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="dock">
+  <div id="tasks" role="group" aria-label="Navigation">
+    <a class="tbtn" href="index.html"><span>← desktop</span></a>
+    <a class="tbtn here" href="notebook.html"><span>notebook</span></a>
+    <a class="tbtn" href="index.html#contact"><span>say hi</span></a>
   </div>
+  <span id="tip">written by hand, one note at a time</span>
+</footer>
 
-<script>
-  (function(){
-    var glow = document.getElementById('glow');
-    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if(!reduced && !window.matchMedia('(hover: none)').matches){
-      window.addEventListener('mousemove', function(e){
-        glow.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px) translate(-50%,-50%)';
-      });
-    }
-  })();
-
-  var params = new URLSearchParams(window.location.search);
-  var i = parseInt(params.get('i'), 10);
-
-  fetch('notebook.json')
-    .then(function(r){ return r.json(); })
-    .then(function(entries){
-      var e = entries[i];
-      var el = document.getElementById('content');
-      if(!e){
-        el.innerHTML = '<p class="muted">Couldn\'t find that entry.</p><a class="back" href="notebook.html">← back to notebook</a>';
-        return;
-      }
-      var tagHtml = e.tag ? '<span class="tag">' + e.tag + '</span>' : '';
-      var linkHtml = e.link ? '<p style="text-align:center; margin-top:20px;"><a class="back" style="color:var(--accent); border-bottom-color:var(--accent-dim);" href="' + e.link + '">' + (e.linkText || 'link') + ' →</a></p>' : '';
-      document.title = e.title + ' — Priyanshu Kumar';
-      el.innerHTML =
-        '<div class="avatar">PK</div>' +
-        '<span class="date">' + e.date + '</span>' +
-        tagHtml +
-        '<h1 class="serif">' + e.title + '</h1>' +
-        '<p>' + e.note + '</p>' +
-        linkHtml +
-        '<a class="back" href="notebook.html">← back to notebook</a>';
-    })
-    .catch(function(){
-      document.getElementById('content').innerHTML =
-        '<p class="muted">notebook.json didn\'t load — open this site through GitHub Pages rather than as a local file.</p><a class="back" href="notebook.html">← back to notebook</a>';
-    });
-</script>
+<script src="assets/sprites.js"></script>
+<script src="assets/notebook.js"></script>
 </body>
 </html>

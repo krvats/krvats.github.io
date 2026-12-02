@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://krvats.github.io/sitemap.xml

@@ -1,150 +1,306 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Priyanshu Kumar</title>
-<meta name="description" content="Priyanshu Kumar — independent researcher in number theory. Reconstructing and extending Ramanujan's series for 1/π.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Priyanshu Kumar · krvats</title>
+<meta name="description" content="Hi, I'm Priyanshu. A student who builds small tools and likes anime and cats. See my projects, read my notebook, or say hi.">
+<meta name="theme-color" content="#0b0e26">
+<link rel="canonical" href="https://krvats.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="krvats">
+<meta property="og:title" content="Priyanshu Kumar · krvats">
+<meta property="og:description" content="A student who builds small tools and likes anime and cats. Projects, a notebook, and a pixel cat.">
+<meta property="og:url" content="https://krvats.github.io/">
+<meta property="og:image" content="https://krvats.github.io/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Priyanshu, in a polaroid on a pixel-art desktop with a column of icons and a small pixel cat.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Priyanshu Kumar · krvats">
+<meta name="twitter:description" content="A student who builds small tools and likes anime and cats. Projects, a notebook, and a pixel cat.">
+<meta name="twitter:image" content="https://krvats.github.io/assets/og.jpg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Priyanshu Kumar","alternateName":"krvats","url":"https://krvats.github.io/","image":"https://krvats.github.io/assets/photos/me.jpg","description":"A student who builds small tools and likes anime and cats.","sameAs":["https://github.com/krvats","https://x.com/kr5na_","https://reddit.com/user/kr5na"]}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Karla:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=VT323&display=swap">
+<link rel="stylesheet" href="assets/os.css">
+<script>document.documentElement.className = "js";</script>
 </head>
 <body>
-  <div class="glow" id="glow"></div>
-  <div class="wrap">
 
-    <nav class="top">
-      <a href="index.html" aria-current="page">home</a>
-      <a href="notebook.html">notebook</a>
-      <a href="https://doi.org/10.5281/zenodo.22715269">paper</a>
-    </nav>
+<!-- Wallpaper: painted by os.js, pixel by pixel. -->
+<div id="wall" aria-hidden="true">
+  <canvas id="w-sky"></canvas>
+  <canvas id="w-fx"></canvas>
+  <div class="par" id="par-far"><canvas id="w-far"></canvas></div>
+  <div class="par" id="par-near"><canvas id="w-near"></canvas><canvas id="w-lights"></canvas></div>
+  <canvas id="w-front"></canvas>
+</div>
 
-    <div class="mono rise" style="color:var(--accent); font-size:14px; margin-bottom:22px; text-align:center; animation-delay:.05s;" id="heroEq"></div>
-
-    <div class="hero-center rise" style="animation-delay:.1s;">
-      <div class="avatar" id="avatar"></div>
-      <h1 id="siteName" style="font-size:36px;"></h1>
-      <p class="nickname" id="siteNickname"></p>
-      <span class="status-line" id="siteStatus"></span>
-    </div>
-
-    <p class="lede rise" id="siteLede" style="animation-delay:.2s;"></p>
-
-    <div class="pills rise" id="sitePills" style="animation-delay:.25s;"></div>
-
-    <div id="siteBio"></div>
-
-    <hr class="rule">
-
-    <h2 class="rise">what I've been building</h2>
-    <div class="tilt-card rise" id="tiltCard">
-      <h3 id="paperTitle"></h3>
-      <p id="paperDesc"></p>
-      <div class="meta">
-        <span id="paperMeta"></span>
-        <span><a class="doi" id="paperDoi" href="#"></a></span>
-      </div>
-    </div>
-
-    <hr class="rule">
-
-    <h2 class="rise">elsewhere</h2>
-    <ul class="linkgrid rise" id="siteLinks"></ul>
-
-    <footer class="page" id="siteFooter"></footer>
+<header id="bar">
+  <span class="brand">krvats</span>
+  <div class="ws-row" role="group" aria-label="Wallpapers">
+    <button class="ws" data-ws="0" aria-pressed="true" title="night" aria-label="Wallpaper 1, night">1</button>
+    <button class="ws" data-ws="1" aria-pressed="false" title="sunset" aria-label="Wallpaper 2, sunset">2</button>
+    <button class="ws" data-ws="2" aria-pressed="false" title="sakura" aria-label="Wallpaper 3, sakura">3</button>
+    <button class="ws" data-ws="3" aria-pressed="false" title="day" aria-label="Wallpaper 4, day">4</button>
   </div>
+  <span id="ftitle" aria-live="off">krvats.github.io</span>
+  <div class="bar-r">
+    <button class="bbtn" id="b-laser" aria-pressed="false" title="Laser pointer for the cat (L)" aria-label="Laser pointer for the cat"><canvas width="16" height="16"></canvas></button>
+    <button class="bbtn" id="b-sound" aria-pressed="false" title="Sound" aria-label="Sound effects"><canvas width="16" height="16"></canvas></button>
+    <span id="clock">--:--</span>
+  </div>
+</header>
 
-<script src="content.js"></script>
-<script>
-  // ---- render everything from content.js — this is the only script
-  // that needs to know about SITE's structure; edit content.js, not this. ----
-  (function(){
-    document.getElementById('avatar').innerHTML = SITE.photo
-      ? '<img src="' + SITE.photo + '" alt="' + SITE.name + '">'
-      : SITE.monogram;
-    document.getElementById('siteName').textContent = SITE.name;
-    document.getElementById('siteNickname').textContent = SITE.nickname;
-    document.getElementById('siteStatus').innerHTML = '<span class="dot"></span>' + SITE.status;
-    document.getElementById('siteLede').textContent = SITE.lede;
+<div class="hero">
+    <h1>Priyanshu</h1>
+    <p>student of physics, chemistry and maths</p>
+    <p class="tag">:3codes // anime // cat</p>
+</div>
 
-    var pills = document.getElementById('sitePills');
-    SITE.pills.forEach(function(p){
-      var span = document.createElement('span');
-      span.className = 'pill';
-      span.textContent = p;
-      pills.appendChild(span);
-    });
+<main id="desk">
+  <nav id="icons" aria-label="Desktop">
+    <div class="col">
+      <span class="colname">me</span>
+      <button class="icon" data-app="about"><span class="ico" data-ico="note"></span><span class="lbl">about me</span></button>
+      <button class="icon" data-app="photos"><span class="ico" data-ico="picture"></span><span class="lbl">photos</span></button>
+      <button class="icon" data-app="shop" data-feature="shop"><span class="ico" data-ico="bag"></span><span class="lbl">shop</span></button>
+      <a class="icon" href="notebook.html"><span class="ico" data-ico="book"></span><span class="lbl">notebook</span></a>
+      <button class="icon" data-app="advertise" data-feature="ad"><span class="ico" data-ico="megaphone"></span><span class="lbl">advertise</span></button>
+      <button class="icon" data-app="contact"><span class="ico" data-ico="mail"></span><span class="lbl">say-hi.mail</span></button>
+    </div>
+    <div class="col">
+      <span class="colname">works (6)</span>
+      <a class="icon" data-app="caelestia-win" data-repo="caelestia-win" href="https://github.com/krvats/caelestia-win" target="_blank" rel="noopener"><span class="ico" data-ico="tiles"></span><span class="lbl">caelestia-win</span></a>
+      <a class="icon" data-app="glint" data-repo="glint" href="https://github.com/krvats/glint" target="_blank" rel="noopener"><span class="ico" data-ico="monitor"></span><span class="lbl">glint</span></a>
+      <a class="icon" data-app="reelio" data-repo="reelio" href="https://github.com/krvats/reelio" target="_blank" rel="noopener"><span class="ico" data-ico="phone"></span><span class="lbl">reelio</span></a>
+      <a class="icon" data-app="music-sync" data-repo="music-sync" href="https://github.com/krvats/music-sync" target="_blank" rel="noopener"><span class="ico" data-ico="music"></span><span class="lbl">music-sync</span></a>
+      <a class="icon" data-app="gitpics" data-repo="gitpics" href="https://github.com/krvats/gitpics" target="_blank" rel="noopener"><span class="ico" data-ico="photos"></span><span class="lbl">gitpics</span></a>
+      <a class="icon" data-app="windows-to-linux-migration-guide" data-repo="windows-to-linux-migration-guide" href="https://github.com/krvats/windows-to-linux-migration-guide" target="_blank" rel="noopener"><span class="ico" data-ico="penguin"></span><span class="lbl">windows-to-linux-migration-guide</span></a>
+    </div>
+  </nav>
 
-    var bio = document.getElementById('siteBio');
-    SITE.bio.forEach(function(text, i){
-      var p = document.createElement('p');
-      p.className = i === 0 ? 'rise' : 'muted rise';
-      p.style.animationDelay = (0.35 + i * 0.1) + 's';
-      p.textContent = text;
-      bio.appendChild(p);
-    });
+  <aside id="sponsor" hidden aria-label="Sponsored"></aside>
 
-    document.getElementById('paperTitle').textContent = SITE.featured.title;
-    document.getElementById('paperDesc').textContent = SITE.featured.description;
-    document.getElementById('paperMeta').textContent = SITE.featured.meta;
-    var doiLink = document.getElementById('paperDoi');
-    doiLink.href = SITE.featured.doiUrl;
-    doiLink.textContent = SITE.featured.doiLabel;
+  <div id="windows"></div>
+</main>
 
-    var linksEl = document.getElementById('siteLinks');
-    SITE.links.forEach(function(l){
-      var li = document.createElement('li');
-      var svg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">' + (ICONS[l.icon] || '') + '</svg>';
-      li.innerHTML = '<a href="' + l.url + '">' + svg + ' ' + l.label + '</a>';
-      linksEl.appendChild(li);
-    });
+<nav class="cta" aria-label="Main links">
+  <button class="btn" type="button" data-open="projects">Projects</button>
+  <button class="btn" type="button" data-open="shop" data-feature="shop">Shop</button>
+  <a class="btn" href="notebook.html">Notebook</a>
+  <button class="btn" type="button" data-open="contact">Say hi</button>
+</nav>
 
-    document.getElementById('siteFooter').textContent = SITE.location + ' · last touched this page ' +
-      new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
-  })();
-</script>
+<footer id="dock">
+  <div id="tasks" role="group" aria-label="Open windows"></div>
+  <span id="tip">drag windows · click the cat · press L for a laser</span>
+</footer>
 
-<script>
-  // ambient cursor glow — one continuous interactive layer instead of
-  // scattered one-off hover effects on individual elements
-  (function(){
-    var glow = document.getElementById('glow');
-    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if(reduced || window.matchMedia('(hover: none)').matches) return;
-    window.addEventListener('mousemove', function(e){
-      glow.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px) translate(-50%,-50%)';
-    });
-  })();
+<div id="cat" role="button" tabindex="0" aria-label="A pixel cat. Click to pet it."><canvas width="32" height="24"></canvas></div>
+<div id="laser" aria-hidden="true"></div>
 
-  // subtle tilt on the featured work card, mouse-position driven
-  (function(){
-    var card = document.getElementById('tiltCard');
-    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if(reduced || window.matchMedia('(hover: none)').matches) return;
-    card.addEventListener('mousemove', function(e){
-      var r = card.getBoundingClientRect();
-      var x = (e.clientX - r.left) / r.width - 0.5;
-      var y = (e.clientY - r.top) / r.height - 0.5;
-      card.style.transform = 'perspective(600px) rotateY(' + (x*4) + 'deg) rotateX(' + (-y*4) + 'deg)';
-    });
-    card.addEventListener('mouseleave', function(){
-      card.style.transform = 'perspective(600px) rotateY(0) rotateX(0)';
-    });
-  })();
+<div id="boot" aria-hidden="true"><pre id="boot-text"></pre><span class="skip">click or press any key to skip</span></div>
 
-  // hero: pi digits typed once on load, subject-grounded rather than decorative
-  (function(){
-    var el = document.getElementById('heroEq');
-    var digits = "3.14159265358979323846";
-    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if(reduced){ el.textContent = "π"; return; }
-    var i = 0;
-    function tick(){
-      if(i <= digits.length){ el.textContent = digits.slice(0, i); i++; setTimeout(tick, 40); }
-    }
-    setTimeout(tick, 350);
-  })();
-</script>
+<!-- The same page as plain text: for people without JavaScript, and for search engines. -->
+<section id="plain">
+  <h1>Priyanshu Kumar</h1>
+  <img class="me" src="assets/photos/me.jpg" width="320" height="320" loading="lazy" alt="Priyanshu with curly dark hair and clear-framed glasses, looking off to one side, headphones around his neck, green hills behind him">
+  <p>A student of physics, chemistry and maths. I build small tools for desktops, playlists, videos and images, and a guide for leaving Windows. I like anime, and cats. :3</p>
+  <h2>Projects</h2>
+  <ul>
+    <li><a href="https://github.com/krvats/caelestia-win">caelestia-win</a>, a Windows desktop theme that follows your wallpaper</li>
+    <li><a href="https://github.com/krvats/glint">glint</a>, monitor control for Linux</li>
+    <li><a href="https://github.com/krvats/reelio">reelio</a>, a scheduler for Reels and Shorts</li>
+    <li><a href="https://github.com/krvats/music-sync">music-sync</a>, keeps Spotify and YouTube Music playlists in sync</li>
+    <li><a href="https://github.com/krvats/gitpics">gitpics</a>, an image gallery for any GitHub folder</li>
+    <li><a href="https://github.com/krvats/windows-to-linux-migration-guide">windows-to-linux-migration-guide</a>, a guide for leaving Windows</li>
+  </ul>
+  <h2>Notebook</h2>
+  <p><a href="notebook.html">My thoughts, one note at a time.</a></p>
+  <h2>Say hi</h2>
+  <p>Collabs, questions, or just hello: <a href="mailto:roubinsh01@gmail.com">roubinsh01@gmail.com</a>.</p>
+  <p><a href="https://github.com/krvats">GitHub</a> · <a href="https://x.com/kr5na_">X, @kr5na_</a> · <a href="https://reddit.com/user/kr5na">Reddit</a></p>
+</section>
+
+<!-- ===== Window contents. Edit the words here. Each template becomes a window. ===== -->
+
+<template id="t-about" data-title="about me" data-icon="note" data-w="520">
+  <p class="big">Hi, I'm Priyanshu.</p>
+  <button class="polaroid me" type="button" data-open="photos" aria-label="Open my photos">
+    <img src="assets/photos/me.jpg" width="640" height="640" alt="Priyanshu with curly dark hair and clear-framed glasses, looking off to one side, headphones around his neck, green hills behind him" decoding="async">
+    <span class="cap">me :3</span>
+  </button>
+  <p>I'm a student of physics, chemistry and maths. I build small tools: desktop themes, automations, things for playlists, videos and images, and a guide for leaving Windows. I like anime, and cats. :3</p>
+  <dl class="facts">
+    <div><dt>Making</dt><dd>Desktop themes, automations, small web tools</dd></div>
+    <div><dt>Liking</dt><dd>Anime and cats</dd></div>
+    <div><dt>Based in</dt><dd>India</dd></div>
+  </dl>
+  <p class="go">
+    <button class="btn" type="button" data-open="projects">See my projects</button>
+    <button class="btn alt" type="button" data-open="shop" data-feature="shop">Visit the shop</button>
+    <a class="btn alt" href="notebook.html">Read my notebook</a>
+    <button class="btn alt" type="button" data-open="contact">Say hi</button>
+  </p>
+  <p class="hint">Click the cat. The wallpaper follows your clock, or pick one at the top.</p>
+</template>
+
+<template id="t-photos" data-title="photos" data-icon="picture" data-w="560">
+  <p class="big">Me, mostly</p>
+  <p class="lede">A few pictures, so you know who is behind the cat.</p>
+  <div class="album">
+    <figure class="polaroid tilt-l">
+      <img src="assets/photos/portrait.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="Priyanshu with curly dark hair and clear-framed glasses, looking off to one side, headphones around his neck, green hills behind him">
+      <figcaption class="cap">hi :3</figcaption>
+    </figure>
+    <figure class="polaroid tilt-r">
+      <img src="assets/photos/viewpoint.jpg" width="1400" height="933" loading="lazy" decoding="async" alt="Priyanshu leaning on a yellow railing, looking away to the side, with headphones around his neck and cloudy mountains behind him">
+      <figcaption class="cap">clouds, mountains, me</figcaption>
+    </figure>
+    <figure class="polaroid tilt-l">
+      <img src="assets/photos/street.jpg" width="880" height="1100" loading="lazy" decoding="async" alt="Priyanshu standing on an empty road in a mustard hoodie with headphones around his neck, street lights glowing under a deep blue sky">
+      <figcaption class="cap">blue hour</figcaption>
+    </figure>
+  </div>
+</template>
+
+<template id="t-projects" data-title="projects" data-icon="folder" data-w="540">
+  <p class="big">Things I've built</p>
+  <p class="lede">Small tools I made. Open one to see what it does.</p>
+  <ul class="plist">
+    <li><button class="prow" type="button" data-open="caelestia-win"><span class="pi" data-ico="tiles"></span><span><b>caelestia-win</b><small>A Windows desktop theme that follows your wallpaper</small></span></button></li>
+    <li><button class="prow" type="button" data-open="glint"><span class="pi" data-ico="monitor"></span><span><b>glint</b><small>Monitor control for Linux</small></span></button></li>
+    <li><button class="prow" type="button" data-open="reelio"><span class="pi" data-ico="phone"></span><span><b>reelio</b><small>Schedule your Reels and Shorts from the cloud</small></span></button></li>
+    <li><button class="prow" type="button" data-open="music-sync"><span class="pi" data-ico="music"></span><span><b>music-sync</b><small>Keep Spotify and YouTube Music playlists in sync</small></span></button></li>
+    <li><button class="prow" type="button" data-open="gitpics"><span class="pi" data-ico="photos"></span><span><b>gitpics</b><small>A gallery for any GitHub folder of images</small></span></button></li>
+    <li><button class="prow" type="button" data-open="windows-to-linux-migration-guide"><span class="pi" data-ico="penguin"></span><span><b>windows-to-linux-migration-guide</b><small>A step-by-step guide for leaving Windows</small></span></button></li>
+  </ul>
+  <p class="hint live-line"></p>
+  <p class="go"><button class="btn alt" type="button" data-open="github">Everything on GitHub</button></p>
+</template>
+
+<template id="t-caelestia-win" data-title="caelestia-win" data-icon="tiles" data-w="540" data-h="500">
+  <div class="phead"><span class="pico" data-ico="tiles"></span><div><h2>caelestia-win</h2><p class="kind">Windows desktop theme</p></div></div>
+  <p>A tiling desktop for Windows that borrows the look and workflow of Caelestia, the Hyprland shell. It builds a colour palette from your wallpaper, video wallpapers included, and recolours the desktop when it changes. A <code>cw</code> command handles themes, reloads and diagnostics.</p>
+  <dl class="facts">
+    <div><dt>Medium</dt><dd>PowerShell, Python</dd></div>
+    <div><dt>Licence</dt><dd>MIT</dd></div>
+    <div><dt>Version</dt><dd>1.2.0, with 9 colour presets</dd></div>
+    <div><dt>Built on</dt><dd>komorebi, YASB, whkd, tacky-borders, Flow Launcher, Lively Wallpaper</dd></div>
+    <div><dt>Runs on</dt><dd>Windows 10 (2004 and later) and 11, installs with winget, no admin rights</dd></div>
+  </dl>
+  <div class="try"><b>Try it:</b> this page does the same trick. <button class="chip" data-ws="0">night</button><button class="chip" data-ws="1">sunset</button><button class="chip" data-ws="2">sakura</button><button class="chip" data-ws="3">day</button></div>
+  <p class="go"><a class="btn" href="https://github.com/krvats/caelestia-win" target="_blank" rel="noopener">View on GitHub ↗</a></p>
+</template>
+
+<template id="t-glint" data-title="glint" data-icon="monitor" data-w="520" data-h="440">
+  <div class="phead"><span class="pico" data-ico="monitor"></span><div><h2>glint</h2><p class="kind">Linux monitor control</p></div></div>
+  <p>A control panel for your monitor on Linux. It sets resolution, refresh rate, brightness and colour over DDC/CI, and follows your theme the way Caelestia or pywal do. Ready for Hyprland.</p>
+  <dl class="facts">
+    <div><dt>Version</dt><dd>1.0.0</dd></div>
+    <div><dt>Install</dt><dd>One line on Arch, Debian, Fedora, openSUSE, Void and Alpine</dd></div>
+  </dl>
+  <div class="try"><b>Brightness:</b> <input type="range" min="40" max="130" value="100" data-bright aria-label="Wallpaper brightness"></div>
+  <p class="go"><a class="btn" href="https://github.com/krvats/glint" target="_blank" rel="noopener">View on GitHub ↗</a></p>
+</template>
+
+<template id="t-reelio" data-title="reelio" data-icon="phone" data-w="500" data-h="400">
+  <div class="phead"><span class="pico" data-ico="phone"></span><div><h2>reelio</h2><p class="kind">Video scheduler</p></div></div>
+  <p>Posts your own videos to Instagram Reels and YouTube Shorts on a schedule, from the cloud, so your PC can stay off. A worker runs on GitHub Actions about every five minutes and a phone-friendly web app manages it.</p>
+  <dl class="facts">
+    <div><dt>Medium</dt><dd>Python, GitHub Actions</dd></div>
+    <div><dt>Tests</dt><dd>36</dd></div>
+  </dl>
+  <p class="go"><a class="btn" href="https://github.com/krvats/reelio" target="_blank" rel="noopener">View on GitHub ↗</a></p>
+</template>
+
+<template id="t-music-sync" data-title="music-sync" data-icon="music" data-w="500" data-h="420">
+  <div class="phead"><span class="pico" data-ico="music"></span><div><h2>music-sync</h2><p class="kind">Playlist sync</p></div></div>
+  <p>PlaysSync keeps Spotify and YouTube Music playlists in sync in both directions, using GitHub Actions instead of a server. It runs every six hours, matches tracks by fuzzy title and artist, and only ever adds tracks.</p>
+  <dl class="facts">
+    <div><dt>Medium</dt><dd>Python, GitHub Actions</dd></div>
+    <div><dt>Licence</dt><dd>MIT</dd></div>
+    <div><dt>Needs</dt><dd>Spotify Premium</dd></div>
+  </dl>
+  <p class="go"><a class="btn" href="https://github.com/krvats/music-sync" target="_blank" rel="noopener">View on GitHub ↗</a></p>
+</template>
+
+<template id="t-gitpics" data-title="gitpics" data-icon="photos" data-w="500" data-h="420">
+  <div class="phead"><span class="pico" data-ico="photos"></span><div><h2>gitpics</h2><p class="kind">Image gallery for GitHub folders</p></div></div>
+  <p>Paste a link to a GitHub folder and see every image in it as a thumbnail gallery. One HTML file with no build step, a full-screen viewer, zip download and slideshow. Public repositories only.</p>
+  <dl class="facts">
+    <div><dt>Medium</dt><dd>Plain HTML</dd></div>
+    <div><dt>Licence</dt><dd>MIT</dd></div>
+  </dl>
+  <p class="go"><a class="btn" href="https://gitpics.pages.dev" target="_blank" rel="noopener">Live demo ↗</a> <a class="btn" href="https://github.com/krvats/gitpics" target="_blank" rel="noopener">View on GitHub ↗</a></p>
+</template>
+
+<template id="t-windows-to-linux-migration-guide" data-title="windows-to-linux-migration-guide" data-icon="penguin" data-w="520" data-h="460">
+  <div class="phead"><span class="pico" data-ico="penguin"></span><div><h2>windows-to-linux-migration-guide</h2><p class="kind">A guide for leaving Windows</p></div></div>
+  <p>A step-by-step guide for moving from Windows to Linux without losing games, saves or files. It covers backup, dual boot, Steam Proton, CachyOS and Caelestia, with PowerShell scripts that back up Steam libraries and saves, and a log of the mistakes made along the way.</p>
+  <dl class="facts">
+    <div><dt>Guides</dt><dd>15</dd></div>
+    <div><dt>Release</dt><dd>1.0.0, on 27 Oct</dd></div>
+  </dl>
+  <p class="go"><a class="btn" href="https://github.com/krvats/windows-to-linux-migration-guide" target="_blank" rel="noopener">View on GitHub ↗</a></p>
+</template>
+
+<template id="t-github" data-title="github" data-icon="folder" data-w="460">
+  <p class="big">Everything on GitHub</p>
+  <ul class="links">
+    <li><a href="https://github.com/krvats/krvats.github.io" target="_blank" rel="noopener">krvats.github.io</a><small>The source of this site</small></li>
+    <li><a href="https://github.com/krvats" target="_blank" rel="noopener">krvats</a><small>My profile</small></li>
+  </ul>
+  <p class="go"><a class="btn" href="https://github.com/krvats" target="_blank" rel="noopener">github.com/krvats ↗</a></p>
+</template>
+
+<template id="t-shop" data-title="shop" data-icon="bag" data-w="580">
+  <p class="big">The shop</p>
+  <p class="lede">Plushies and small projects, straight from me.</p>
+  <div id="shop-list"></div>
+  <p class="hint shop-note"></p>
+</template>
+
+<template id="t-advertise" data-title="advertise" data-icon="megaphone" data-w="560">
+  <p class="big">Advertise with me</p>
+  <p>This site is small and hand-made, and it's about small tools, desktop customising, anime and cats. If what you make fits that, I'd like to hear from you.</p>
+  <ul class="offers">
+    <li><b>Sponsor spot</b><span>A card pinned on my desktop wall with your name, one line and a link. It always says "sponsored".</span></li>
+    <li><b>Shout-out note</b><span>A note in my notebook about your thing, written by me in my own words. Marked as sponsored.</span></li>
+    <li><b>Collab or small build</b><span>Want a tool, a theme or a page made? Tell me what you need and we'll see if it fits.</span></li>
+  </ul>
+  <p>Rates are on request. Write to me with who you are, what you're promoting and what you have in mind, and I'll reply with a price and a date. I only take things I'd show a friend.</p>
+  <p class="go"><a class="btn" data-mail data-subject="Advertising on krvats.github.io" data-body="Hi Priyanshu,%0D%0A%0D%0AWho I am:%0D%0AWhat I'm promoting:%0D%0AWhat I have in mind (sponsor spot, shout-out, collab):%0D%0A">Email about advertising</a></p>
+  <div class="onwall"><b>On the wall now</b><div id="wall-list"></div></div>
+</template>
+
+<template id="t-contact" data-title="say-hi.mail" data-icon="mail" data-w="460">
+  <p class="big">Say hi.</p>
+  <p>Collabs, questions, or just hello. It all goes to the same inbox.</p>
+  <div class="mailrow"><span class="mail" id="email-text">roubinsh01@gmail.com</span><button class="btn" id="copy-email" type="button">Copy address</button><span id="copy-status" role="status"></span></div>
+  <ul class="links">
+    <li><a href="https://x.com/kr5na_" target="_blank" rel="noopener">X, @kr5na_ ↗</a></li>
+    <li><a href="https://github.com/krvats" target="_blank" rel="noopener">GitHub, krvats ↗</a></li>
+    <li><a href="https://reddit.com/user/kr5na" target="_blank" rel="noopener">Reddit, u/kr5na ↗</a></li>
+    <li><a href="notebook.html">My notebook →</a></li>
+  </ul>
+</template>
+
+<template id="t-terminal" data-title="terminal" data-icon="term" data-w="560" data-h="420" data-fixed="1" data-class="term">
+  <div class="t-out" id="t-out" aria-live="polite"></div>
+  <div class="t-in"><label for="t-input">krvats@desktop ~$</label><input id="t-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command"></div>
+</template>
+
+<script src="assets/config.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/sprites.js"></script>
+<script src="assets/os.js"></script>
 </body>
 </html>
