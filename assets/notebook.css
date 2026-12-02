@@ -1,0 +1,74 @@
+/* The notebook pages. Same pixel desktop, but you scroll. Loads after os.css. */
+
+body.nb { overflow-y: auto; overflow-x: hidden; }
+html:not(.js) body.nb { background: var(--paper); }
+html:not(.js) .nbmain { padding-top: 24px; }
+
+.nbmain {
+  position: relative; z-index: 5; min-height: 100%;
+  display: flex; justify-content: center; align-items: flex-start;
+  padding: calc(var(--barh) + env(safe-area-inset-top, 0px) + 3px + 26px) 14px calc(var(--dockh) + env(safe-area-inset-bottom, 0px) + 3px + 30px);
+}
+.nbwin { position: relative; width: min(100%, 700px); animation: none; }
+.nbwin.pop { animation: pop 0.2s steps(4) both; }
+.nbwin .tb { cursor: default; }
+.nbwin .wb.x { text-decoration: none; color: inherit; }
+.nbwin .wbody { overflow: visible; padding: 18px 20px 24px; }
+.nbwin .big { margin: 0 0 6px; }
+.nbwin .lede { margin: 0 0 4px; color: #5b4d73; }
+
+/* the notes */
+.nlist { display: grid; gap: 22px; margin: 22px 2px 6px; }
+.note {
+  position: relative; display: block; padding: 18px 18px 16px; color: var(--ink); text-decoration: none;
+  background: #fffdf5; border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink);
+  transform: rotate(var(--r, 0deg)); transition: transform 0.12s steps(2), box-shadow 0.12s steps(2), background 0.12s steps(2);
+}
+.note:nth-child(odd) { --r: -0.4deg; }
+.note:nth-child(even) { --r: 0.45deg; }
+.note::before {            /* a bit of tape */
+  content: ""; position: absolute; left: 50%; top: -13px; width: 62px; height: 18px; margin-left: -31px;
+  background: color-mix(in srgb, var(--accent2) 75%, transparent); border: 2px solid var(--ink); transform: rotate(var(--t, 2deg));
+}
+.note:nth-child(even)::before { --t: -3deg; }
+.note:hover, .note:focus-visible { transform: translate(-2px, -3px) rotate(0deg); box-shadow: 8px 8px 0 var(--ink); background: #fff; }
+.note .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.note .date { font: 400 21px/1 var(--term); color: #5b4d73; letter-spacing: 0.04em; }
+.tagchip { display: inline-block; padding: 0 9px; font-size: 14px; font-weight: 700; line-height: 1.4; background: var(--accent2); border: 2px solid var(--ink); }
+.note h3 { margin: 8px 0 6px; font-size: 23px; line-height: 1.15; overflow-wrap: anywhere; }
+.note p { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
+.note .more { display: inline-block; margin-top: 10px; font-weight: 700; }
+.note:hover .more, .note:focus-visible .more { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+.nempty, .nerr { margin: 22px 0 8px; padding: 14px 16px; background: var(--paper2); border: 2px dashed var(--ink); }
+.nerr { background: #ffe3e0; }
+
+/* the cat at the end of the page */
+.nfoot { position: relative; display: flex; align-items: flex-end; gap: 14px; margin-top: 26px; }
+.nfoot canvas { width: 96px; height: 72px; flex: none; }
+.nfoot p { margin: 0 0 8px; color: #5b4d73; }
+.nfoot .zzz { left: 68px; bottom: 42px; color: var(--ink); text-shadow: none; }
+
+/* one entry */
+.ent .date { font: 400 22px/1 var(--term); color: #5b4d73; letter-spacing: 0.04em; }
+.ent h1 { margin: 10px 0 14px; font-size: 32px; line-height: 1.1; overflow-wrap: anywhere; }
+.ent .body p { margin: 0 0 14px; white-space: pre-line; max-width: 60ch; overflow-wrap: anywhere; }
+.ent .go { margin-top: 10px !important; }
+.pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-top: 26px; padding-top: 16px; border-top: 3px solid var(--ink); }
+.pager .btn { background: var(--paper); }
+.pager .btn:hover { background: var(--accent2); }
+.pager .btn[aria-disabled="true"] { opacity: 0.45; pointer-events: none; }
+
+#tasks .tbtn { text-decoration: none; }
+#dock .tbtn.here { background: var(--accent); color: var(--ink); border-color: var(--accent); }
+
+@media (max-width: 719px) {
+  .nbmain { padding-left: 8px; padding-right: 8px; }
+  .nbwin .wbody { padding: 14px 14px 20px; }
+  .note { padding: 16px 14px 14px; }
+  .ent h1 { font-size: 27px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .note, .nbwin.pop { transition: none; animation: none; }
+  .note:hover, .note:focus-visible { transform: none; }
+}
